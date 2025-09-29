@@ -1,0 +1,249 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>📚 StudyFlow</h1>
+                <p>Your Intelligent Study Companion</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <i class="fas fa-bullseye"></i>
+                    <div>
+                        <span class="stat-number" id="totalGoals">0</span>
+                        <span class="stat-label">Study Goals</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <span class="stat-number" id="completedGoals">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <span class="stat-number" id="studyHours">0</span>
+                        <span class="stat-label">Study Hours</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-grid">
+            <!-- Left Column - Study Goal Form -->
+            <section class="form-section">
+                <div class="card">
+                    <h2><i class="fas fa-plus-circle"></i> Create Study Goal</h2>
+                    <form id="studyForm" class="study-form">
+                        <div class="form-group">
+                            <label for="goalTitle"><i class="fas fa-book"></i> Goal Title *</label>
+                            <input type="text" id="goalTitle" placeholder="e.g., Complete Calculus Chapter 5" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="goalSubject"><i class="fas fa-graduation-cap"></i> Subject</label>
+                                <select id="goalSubject">
+                                    <option value="mathematics">Mathematics</option>
+                                    <option value="science">Science</option>
+                                    <option value="programming">Programming</option>
+                                    <option value="language">Language</option>
+                                    <option value="history">History</option>
+                                    <option value="arts">Arts</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="goalPriority"><i class="fas fa-flag"></i> Priority</label>
+                                <select id="goalPriority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="critical">Critical</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startDate"><i class="fas fa-calendar-plus"></i> Start Date</label>
+                                <input type="date" id="startDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="dueDate"><i class="fas fa-calendar-check"></i> Due Date</label>
+                                <input type="date" id="dueDate">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estimatedHours"><i class="fas fa-clock"></i> Estimated Hours</label>
+                            <input type="number" id="estimatedHours" min="1" max="100" value="5" placeholder="Hours required">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goalDescription"><i class="fas fa-align-left"></i> Description</label>
+                            <textarea id="goalDescription" placeholder="Add details, resources, or notes..." rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i> Create Study Goal
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card">
+                    <h2><i class="fas fa-chart-pie"></i> Study Analytics</h2>
+                    <div class="analytics-grid">
+                        <div class="analytic-item">
+                            <div class="analytic-icon subject-math">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="analytic-info">
+                                <span class="analytic-value" id="mathCount">0</span>
+                                <span class="analytic-label">Math Goals</span>
+                            </div>
+                        </div>
+                        <div class="analytic-item">
+                            <div class="analytic-icon subject-science">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <div class="analytic-info">
+                                <span class="analytic-value" id="scienceCount">0</span>
+                                <span class="analytic-label">Science Goals</span>
+                            </div>
+                        </div>
+                        <div class="analytic-item">
+                            <div class="analytic-icon subject-programming">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="analytic-info">
+                                <span class="analytic-value" id="programmingCount">0</span>
+                                <span class="analytic-label">Programming</span>
+                            </div>
+                        </div>
+                        <div class="analytic-item">
+                            <div class="analytic-icon subject-other">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="analytic-info">
+                                <span class="analytic-value" id="otherCount">0</span>
+                                <span class="analytic-label">Other</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column - Goals List & Timeline -->
+            <section class="content-section">
+                <!-- Progress Overview -->
+                <div class="card">
+                    <div class="progress-header">
+                        <h2><i class="fas fa-tasks"></i> Study Progress</h2>
+                        <div class="progress-stats">
+                            <span id="progressText">0% Complete</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Filters and Controls -->
+                <div class="card">
+                    <div class="controls-row">
+                        <div class="filter-group">
+                            <button class="filter-btn active" data-filter="all">All Goals</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                            <button class="filter-btn" data-filter="overdue">Overdue</button>
+                        </div>
+                        <div class="sort-group">
+                            <select id="sortSelect" class="sort-select">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="priority">Priority</option>
+                                <option value="dueDate">Due Date</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Goals List -->
+                <div class="card">
+                    <div class="goals-header">
+                        <h2><i class="fas fa-list-check"></i> Your Study Goals</h2>
+                        <span class="goals-count" id="goalsCount">0 goals</span>
+                    </div>
+                    
+                    <div id="goalsContainer" class="goals-container">
+                        <!-- Goals will be dynamically inserted here -->
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>No Study Goals Yet</h3>
+                            <p>Create your first study goal to get started!</p>
+                            <button class="btn btn-outline" onclick="document.getElementById('goalTitle').focus()">
+                                <i class="fas fa-plus"></i> Create Goal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Timeline -->
+                <div class="card">
+                    <h2><i class="fas fa-timeline"></i> Study Timeline</h2>
+                    <div id="timelineContainer" class="timeline-container">
+                        <!-- Timeline items will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Study Session Modal -->
+        <div id="sessionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-clock"></i> Log Study Session</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="sessionForm">
+                        <div class="form-group">
+                            <label for="sessionHours">Study Hours Completed</label>
+                            <input type="number" id="sessionHours" min="0.5" max="12" step="0.5" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sessionNotes">Session Notes</label>
+                            <textarea id="sessionNotes" placeholder="What did you work on? Any challenges or achievements?" rows="3"></textarea>
+                        </div>
+                        <input type="hidden" id="sessionGoalId">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Session
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
